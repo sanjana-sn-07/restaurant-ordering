@@ -1,0 +1,29 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+
+# Dependencies, build output and caches
+node_modules/
+.pnpm-store/
+dist/
+build/
+.wrangler/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Local database and test artifacts
+.pgdata/
+pgdata/
+coverage/
+playwright-report/
+test-results/
+
+# OS metadata
+.DS_Store

@@ -1,0 +1,49 @@
+{
+  "name": "restaurant-ordering",
+  "private": true,
+  "author": "Sanjana Sringari Nataraju",
+  "type": "module",
+  "packageManager": "pnpm@10.28.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "tsx scripts/setup.ts",
+    "dev": "concurrently -k \"pnpm run api\" \"vite web\"",
+    "api": "wrangler dev --port 8787 --local",
+    "build": "tsc --noEmit && vite build web && wrangler deploy --dry-run --outdir dist/worker",
+    "db:generate": "drizzle-kit generate",
+    "generate": "tsx scripts/contract.ts && orval",
+    "test": "vitest run --dir tests",
+    "test:mutants": "tsx scripts/mutants.ts",
+    "check:generated": "node scripts/check-generated.mjs",
+    "eval": "tsx scripts/eval.ts",
+    "orders:reject-due": "tsx scripts/reject-due.ts"
+  },
+  "dependencies": {
+    "@hono/zod-openapi": "^1.6.4",
+    "@radix-ui/react-collapsible": "1.2.6",
+    "drizzle-orm": "0.45.2",
+    "drizzle-zod": "0.8.3",
+    "hono": "^4.13.27",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "concurrently": "^9.2.5",
+    "drizzle-kit": "0.31.8",
+    "orval": "^8.54.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.176.0"
+  }
+}

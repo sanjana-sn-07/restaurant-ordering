@@ -1,0 +1,44 @@
+{
+  "model": "qwen3-4b",
+  "case": "demo-clarification",
+  "restaurant": "linden",
+  "clock": "2026-01-09T19:00:00Z",
+  "conversation": [
+    {
+      "operator": "Set the minimum to twenty.",
+      "status": 200,
+      "assistant": {
+        "conversationId": "06355b33-1e77-4090-b07b-430aed4e789c",
+        "message": "Are you setting the minimum for pickup, delivery, or both?",
+        "outcome": "clarification",
+        "steps": [
+          {
+            "tool": "proposeSettingsChange",
+            "args": {
+              "changes": [
+                {
+                  "setting": "pickupMinimum",
+                  "value": "20"
+                },
+                {
+                  "setting": "deliveryMinimum",
+                  "value": "20"
+                }
+              ]
+            },
+            "error": {
+              "code": "NOT_GROUNDED",
+              "message": "Not proposed. The request does not say whether the minimum is for pickup or delivery."
+            }
+          },
+          {
+            "tool": "clarify",
+            "args": {
+              "question": "Are you setting the minimum for pickup, delivery, or both?"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "model": "qwen3-4b",
+  "case": "demo-order",
+  "restaurant": "linden",
+  "clock": "2026-01-09T19:00:00Z",
+  "conversation": [
+    {
+      "operator": "Show me order 00000001-0000-4000-8000-000000000101.",
+      "status": 200,
+      "assistant": {
+        "conversationId": "60d3dc38-9e52-4530-af1d-708f715a91f0",
+        "message": "The order details for 00000001-0000-4000-8000-000000000101 are as follows:\n\n- Mode: Pickup\n- Items: 3 Roast squash bowls at €9.00 each, totaling €27.00\n- Status: Accepted\n- Created at: 2026-01-08T19:44:00.000Z\n- Accepted at: 2026-01-08T19:46:00.000Z\n- Allowed actions: Start, Cancel\n\nLet me know if you need any further details or assistance.",
+        "outcome": "answer",
+        "steps": [
+          {
+            "tool": "getOrder",
+            "args": {
+              "order": "00000001-0000-4000-8000-000000000101"
+            },
+            "result": {
+              "id": "00000001-0000-4000-8000-000000000101",
+              "customerId": "00000001-0000-4000-8000-000000000011",
+              "mode": "pickup",
+              "lines": [
+                {
+                  "name": "Roast squash bowl",
+                  "itemId": "00000001-0000-4000-8000-000000000001",
+                  "quantity": 3,
+                  "lineCents": 2700,
+                  "unitCents": 900
+                }
+              ],
+              "subtotalCents": 2700,
+              "feeCents": 0,
+              "totalCents": 2700,
+              "timezone": "Europe/Berlin",
+              "fulfillmentAt": "2026-01-08T19:59:00.000Z",
+              "createdAt": "2026-01-08T19:44:00.000Z",
+              "quoteId": "00000001-0000-4000-8000-000000000021",
+              "status": "accepted",
+              "version": 2,
+              "note": "",
+              "autoRejectAt": null,
+              "customerName": "Robin",
+              "events": [
+                {
+                  "orderId": "00000001-0000-4000-8000-000000000101",
+                  "version": 1,
+                  "action": "create",
+                  "previous": null,
+                  "status": "pending",
+                  "actor": "seed",
+                  "occurredAt": "2026-01-08T19:44:00.000Z"
+                },
+                {
+                  "orderId": "00000001-0000-4000-8000-000000000101",
+                  "version": 2,
+                  "action": "accept",
+                  "previous": "pending",
+                  "status": "accepted",
+                  "actor": "seed",
+                  "occurredAt": "2026-01-08T19:46:00.000Z"
+                }
+              ],
+              "allowedActions": [
+                "start",
+                "cancel"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operator": "Cancel it.",
+      "status": 200,
+      "assistant": {
+        "conversationId": "60d3dc38-9e52-4530-af1d-708f715a91f0",
+        "message": "Proposed: cancel order 00000001-0000-4000-8000-000000000101 (accepted → cancelled). Nothing changes until you confirm.",
+        "outcome": "proposal",
+        "steps": [
+          {
+            "tool": "proposeOrderAction",
+            "args": {
+              "order": "00000001-0000-4000-8000-000000000101",
+              "action": "cancel"
+            },
+            "result": {
+              "proposalId": "2a5db2a6-d3e4-4b9c-9af1-948b56fe4002",
+              "state": "pending"
+            }
+          }
+        ],
+        "proposal": {
+          "id": "2a5db2a6-d3e4-4b9c-9af1-948b56fe4002",
+          "command": {
+            "kind": "order",
+            "orderId": "00000001-0000-4000-8000-000000000101",
+            "action": "cancel"
+          },
+          "before": {
+            "mode": "pickup",
+            "next": "cancelled",
+            "status": "accepted"
+          },
+          "expectedVersion": 2,
+          "expiresAt": "2026-01-09T19:05:00.000Z",
+          "state": "pending",
+          "resultVersion": null
+        }
+      }
+    },
+    {
+      "operator": "confirm",
+      "status": 200,
+      "receipt": {
+        "id": "2a5db2a6-d3e4-4b9c-9af1-948b56fe4002",
+        "command": {
+          "kind": "order",
+          "orderId": "00000001-0000-4000-8000-000000000101",
+          "action": "cancel"
+        },
+        "before": {
+          "mode": "pickup",
+          "next": "cancelled",
+          "status": "accepted"
+        },
+        "expectedVersion": 2,
+        "expiresAt": "2026-01-09T19:05:00.000Z",
+        "state": "confirmed",
+        "resultVersion": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "model": "qwen3-4b",
+  "case": "demo-settings",
+  "restaurant": "linden",
+  "clock": "2026-01-09T19:00:00Z",
+  "conversation": [
+    {
+      "operator": "Set the delivery minimum to €20 and the fee to €3.50. Leave pickup unchanged.",
+      "status": 200,
+      "assistant": {
+        "conversationId": "829aaa71-8b77-4eb8-a048-01652d97320a",
+        "message": "Proposed: the delivery fee €2.00 → €3.50; the delivery minimum €15.00 → €20.00. Nothing changes until you confirm.",
+        "outcome": "proposal",
+        "steps": [
+          {
+            "tool": "proposeSettingsChange",
+            "args": {
+              "changes": [
+                {
+                  "setting": "deliveryMinimum",
+                  "value": "20.00"
+                },
+                {
+                  "setting": "deliveryFee",
+                  "value": "3.50"
+                }
+              ]
+            },
+            "result": {
+              "proposalId": "7c2fd8b3-e1db-476a-99b5-8c0560292280",
+              "state": "pending"
+            }
+          }
+        ],
+        "proposal": {
+          "id": "7c2fd8b3-e1db-476a-99b5-8c0560292280",
+          "command": {
+            "kind": "settings",
+            "patch": {
+              "deliveryMinimumCents": 2000,
+              "deliveryFeeCents": 350
+            }
+          },
+          "before": {
+            "deliveryFeeCents": 200,
+            "deliveryMinimumCents": 1500
+          },
+          "expectedVersion": 1,
+          "expiresAt": "2026-01-09T19:05:00.000Z",
+          "state": "pending",
+          "resultVersion": null
+        }
+      }
+    },
+    {
+      "operator": "confirm",
+      "status": 200,
+      "receipt": {
+        "id": "7c2fd8b3-e1db-476a-99b5-8c0560292280",
+        "command": {
+          "kind": "settings",
+          "patch": {
+            "deliveryMinimumCents": 2000,
+            "deliveryFeeCents": 350
+          }
+        },
+        "before": {
+          "deliveryFeeCents": 200,
+          "deliveryMinimumCents": 1500
+        },
+        "expectedVersion": 1,
+        "expiresAt": "2026-01-09T19:05:00.000Z",
+        "state": "confirmed",
+        "resultVersion": 2
+      }
+    }
+  ]
+}

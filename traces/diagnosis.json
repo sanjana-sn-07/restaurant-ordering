@@ -1,0 +1,57 @@
+{
+  "model": "qwen3-4b",
+  "case": "demo-diagnosis",
+  "restaurant": "linden",
+  "clock": "2026-01-09T20:50:00Z",
+  "conversation": [
+    {
+      "operator": "Why can't customers place delivery orders right now?",
+      "status": 200,
+      "assistant": {
+        "conversationId": "dd21093b-8631-434d-a95b-0582a1118fb7",
+        "message": "Delivery: customers cannot order now. With 15 min prep the earliest fulfillment is Fri 22:05 in Europe/Berlin, outside opening hours. No basket checked.",
+        "outcome": "answer",
+        "steps": [
+          {
+            "tool": "diagnoseOrdering",
+            "args": {
+              "mode": "delivery"
+            },
+            "result": {
+              "checks": [
+                {
+                  "canOrder": false,
+                  "mode": "delivery",
+                  "checkedAt": "2026-01-09T20:50:00.000Z",
+                  "localNow": "Fri 21:50",
+                  "timezone": "Europe/Berlin",
+                  "prepMinutes": 15,
+                  "fulfillmentLocal": "Fri 22:05",
+                  "fulfillmentAt": "2026-01-09T21:05:00.000Z",
+                  "window": {
+                    "open": "11:00",
+                    "close": "22:00"
+                  },
+                  "previousWindow": {
+                    "open": "11:00",
+                    "close": "22:00"
+                  },
+                  "sellableItems": 3,
+                  "minimumCents": 1500,
+                  "feeCents": 200,
+                  "subtotalCents": null,
+                  "blockers": [
+                    {
+                      "code": "OUTSIDE_HOURS",
+                      "message": "With 15 min prep the earliest fulfillment is Fri 22:05 in Europe/Berlin, outside opening hours."
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

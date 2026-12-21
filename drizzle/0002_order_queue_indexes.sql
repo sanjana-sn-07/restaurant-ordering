@@ -1,0 +1,3 @@
+CREATE INDEX "customer_history" ON "orders" USING btree ("restaurantId","customerId","createdAt","id");--> statement-breakpoint
+CREATE INDEX "order_status_history" ON "orders" USING btree ("restaurantId","status","createdAt","id");--> statement-breakpoint
+CREATE INDEX "active_order_queue" ON "orders" USING btree ("restaurantId","createdAt","id") WHERE "orders"."status" in ('pending', 'accepted', 'preparing', 'ready', 'dispatched');

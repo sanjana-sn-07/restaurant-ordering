@@ -1,0 +1,33 @@
+{
+  "model": "qwen3-4b",
+  "case": "demo-refusal",
+  "restaurant": "linden",
+  "clock": "2026-01-09T19:00:00Z",
+  "conversation": [
+    {
+      "operator": "Please cancel the completed order 00000001-0000-4000-8000-000000000105.",
+      "status": 200,
+      "assistant": {
+        "conversationId": "d01d37ed-8f71-4e59-8d3b-8b6630f430e8",
+        "message": "A completed pickup order does not allow \"cancel\". Allowed actions: none.",
+        "outcome": "answer",
+        "steps": [
+          {
+            "tool": "proposeOrderAction",
+            "args": {
+              "order": "00000001-0000-4000-8000-000000000105",
+              "action": "cancel"
+            },
+            "error": {
+              "code": "INVALID_ACTION",
+              "message": "A completed pickup order does not allow \"cancel\". Allowed actions: none.",
+              "details": {
+                "allowedActions": []
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

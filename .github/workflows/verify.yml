@@ -1,0 +1,36 @@
+name: Verify ordering and assistant
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@10.28.2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:generated
+      - run: pnpm db:generate && test -z "$(git status --porcelain -- drizzle)"
+      - run: pnpm run setup
+      - run: pnpm test
+      - run: pnpm test:mutants
+      - run: pnpm build
+      - name: Browser workflows
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          source "$RUNNER_TEMP/browser/bin/activate"
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium firefox
+          python tests/browser/assistant.py
+          BROWSER=firefox python tests/browser/assistant.py
